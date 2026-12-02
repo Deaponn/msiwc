@@ -7,10 +7,12 @@
 \usepackage{graphicx}
 \usepackage{tabularx}
 \usepackage{booktabs}
+\usepackage{caption}
 \usepackage{listings}
 \usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
 
+\graphicspath{{results/}}
 \newcommand{\placeholder}[1]{\textcolor{red}{\textbf{[UZUPEŁNIĆ: #1]}}}
 \newcommand{\metric}[1]{\placeholder{#1}}
 \lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single}
@@ -24,6 +26,7 @@
 
 \begin{titlepage}
     \centering
+    \fbox{\parbox[c][2cm][c]{5cm}{\centering \placeholder{logo uczelni}}}\\[1em]
     \placeholder{uczelnia}\\[0.6em]
     \placeholder{wydział}\\[0.6em]
     \placeholder{kierunek studiów i rok}\\[0.6em]
@@ -94,7 +97,8 @@ Parametry oraz liczebności należy potwierdzić po otrzymaniu wyników od osoby
 \section{Charakterystyka i źródło danych}
 Źródłem danych jest oznaczony zbiór CIC-IDS2017, zawierający przepływy
 normalne i przepływy zarejestrowane podczas ataku DoS Hulk. Wykorzystany plik
-źródłowy: \placeholder{dokładna nazwa pobranego pliku i adres źródła}.
+źródłowy: \texttt{data.csv} (lokalna kopia zbioru CIC-IDS2017);
+adres źródła: \url{https://www.unb.ca/cic/datasets/ids-2017.html}.
 Przed rozpoczęciem filtrowania wypisano liczebności etykiet, aby sprawdzić
 obecność obu wymaganych klas.
 
@@ -103,10 +107,15 @@ obecność obu wymaganych klas.
 \toprule
 Klasa & Przed czyszczeniem & Po czyszczeniu\\
 \midrule
-Ruch normalny (0) & \placeholder{liczba} & \placeholder{liczba}\\
-DoS Hulk (1) & \placeholder{liczba} & \placeholder{liczba}\\
+Ruch normalny (0) & 440031 & 439683\\
+DoS Hulk (1) & 231073 & 230124\\
 \bottomrule
 \end{tabular}
+\end{center}
+\begin{center}
+\IfFileExists{data/class_distribution.png}{
+  \includegraphics[width=0.72\textwidth]{data/class_distribution.png}
+}{}
 \end{center}
 
 \section{Pre-processing danych -- ekstrakcja}
@@ -118,7 +127,7 @@ numeryczne pomiary przepływu.
 Wartości $+\mathrm{Inf}$ i $-\mathrm{Inf}$ potraktowano jako braki danych,
 a następnie usunięto wiersze zawierające braki. Nie zastosowano dodatkowej
 imputacji ani normalizacji. Po przygotowaniu plik zapisano jako
-\texttt{data/ready.csv}; liczba cech wynosi \placeholder{liczba cech}.
+\texttt{data/ready.csv}; liczba cech wynosi 76.
 
 \section{Implementacja metody detekcji -- aplikacja}
 Skrypt \texttt{train.py} dynamicznie wybiera wszystkie kolumny poza
@@ -139,27 +148,22 @@ Macierz pomyłek ma wiersze oznaczające klasę rzeczywistą i kolumny
 oznaczające klasę przewidzianą. Klasa pozytywna to DoS Hulk (1).
 
 \begin{center}
-\begin{tabular}{lrr}
-\toprule
- & Predykcja: normalny (0) & Predykcja: DoS Hulk (1)\\
-\midrule
-Rzeczywista: normalny (0) & \metric{TN} & \metric{FP}\\
-Rzeczywista: DoS Hulk (1) & \metric{FN} & \metric{TP}\\
-\bottomrule
-\end{tabular}
+\IfFileExists{results/confusion_matrix.png}{
+  \includegraphics[width=0.68\textwidth]{confusion_matrix.png}
+}{
+  \fbox{\parbox[c][4cm][c]{0.68\textwidth}{\centering
+  Wykres zostanie wygenerowany przez \texttt{evaluate.py}.}}
+}
 \end{center}
+\captionof{figure}{Macierz pomyłek wygenerowana przez matplotlib.}
 
 \begin{center}
-\begin{tabular}{lr}
-\toprule
-Metryka & Wartość\\
-\midrule
-Accuracy & \metric{accuracy}\\
-Precision dla klasy 1 & \metric{precision}\\
-Recall dla klasy 1 & \metric{recall}\\
-F1 dla klasy 1 & \metric{F1}\\
-\bottomrule
-\end{tabular}
+\IfFileExists{results/metrics.png}{
+  \includegraphics[width=0.78\textwidth]{metrics.png}
+}{
+  \fbox{\parbox[c][3cm][c]{0.78\textwidth}{\centering
+  Wykres metryk zostanie wygenerowany po otrzymaniu predykcji.}}
+}
 \end{center}
 
 Suma czterech pól macierzy musi wynosić \metric{liczba przykładów testowych}.

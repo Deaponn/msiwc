@@ -8,6 +8,8 @@ from pathlib import Path
 import json
 
 import pandas as pd
+import matplotlib.pyplot as plt
+import numpy as np
 from sklearn.metrics import (
     accuracy_score,
     confusion_matrix,
@@ -21,6 +23,8 @@ ROOT = Path(__file__).resolve().parent
 PREDICTIONS_PATH = ROOT / "results" / "predictions.csv"
 EVALUATION_PATH = ROOT / "results" / "evaluation.json"
 MATRIX_PATH = ROOT / "results" / "confusion_matrix.csv"
+CONFUSION_PLOT_PATH = ROOT / "results" / "confusion_matrix.png"
+METRICS_PLOT_PATH = ROOT / "results" / "metrics.png"
 
 
 def evaluate(predictions: pd.DataFrame) -> dict:
@@ -67,6 +71,57 @@ def evaluate(predictions: pd.DataFrame) -> dict:
     }
 
 
+def save_plots(result: dict) -> None:
+    """Save publication-ready confusion-matrix and metric plots."""
+    values = np.asarray(result["confusion_matrix"]["values"])
+    fig, ax = plt.subplots(figsize=(5.4, 4.5))
+    image = ax.imshow(values, cmap="Blues")
+    fig.colorbar(image, ax=ax, fraction=0.046, pad=0.04, label="Liczba przykładów")
+    ax.set(
+        xticks=[0, 1],
+        yticks=[0, 1],
+        xticklabels=["normalny (0)", "DoS Hulk (1)"],
+        yticklabels=["normalny (0)", "DoS Hulk (1)"],
+        xlabel="Klasa przewidziana",
+        ylabel="Klasa rzeczywista",
+        title="Macierz pomyłek",
+    )
+    threshold = values.max() / 2 if values.size else 0
+    for row in range(2):
+        for column in range(2):
+            ax.text(
+                column,
+                row,
+                str(values[row, column]),
+                ha="center",
+                va="center",
+                color="white" if values[row, column] > threshold else "black",
+                fontsize=13,
+            )
+    fig.tight_layout()
+    fig.savefig(CONFUSION_PLOT_PATH, dpi=180, bbox_inches="tight")
+    plt.close(fig)
+
+    metric_names = ["Accuracy", "Precision (1)", "Recall (1)", "F1 (1)"]
+    metric_values = [
+        result["accuracy"],
+        result["precision_class_1"],
+        result["recall_class_1"],
+        result["f1_class_1"],
+    ]
+    fig, ax = plt.subplots(figsize=(6.2, 3.8))
+    bars = ax.bar(metric_names, metric_values, color=["#4472c4", "#70ad47", "#ed7d31", "#a5a5a5"])
+    ax.set_ylim(0, 1.05)
+    ax.set_ylabel("Wartość")
+    ax.set_title("Metryki klasyfikacji")
+    ax.grid(axis="y", alpha=0.25)
+    for bar, value in zip(bars, metric_values):
+        ax.text(bar.get_x() + bar.get_width() / 2, value + 0.02, f"{value:.3f}", ha="center")
+    fig.tight_layout()
+    fig.savefig(METRICS_PLOT_PATH, dpi=180, bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     if not PREDICTIONS_PATH.exists():
         raise FileNotFoundError(
@@ -80,6 +135,7 @@ def main() -> None:
     EVALUATION_PATH.write_text(
         json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
+    save_plots(result)
     pd.DataFrame(
         result["confusion_matrix"]["values"],
         index=["actual_0_normal", "actual_1_DoS_Hulk"],

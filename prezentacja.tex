@@ -4,6 +4,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[polish]{babel}
 \usepackage{booktabs}
+\usepackage{graphicx}
 \usepackage{xcolor}
 
 \usetheme{default}
@@ -17,7 +18,35 @@
 
 \begin{document}
 
-% Slajd 1: cel
+\begin{frame}[plain]
+  \begin{columns}[T]
+    \begin{column}{0.22\textwidth}
+      \centering
+      \fbox{\parbox[c][2cm][c]{0.9\linewidth}{\centering
+      \scriptsize \placeholder{logo uczelni}}}
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      \centering
+      \textbf{\placeholder{uczelnia}}\\
+      \placeholder{wydział / kierunek}\\[0.8em]
+      {\Large\bfseries Wykrywanie ruchu DoS Hulk}\\
+      z wykorzystaniem drzewa decyzyjnego
+    \end{column}
+    \begin{column}{0.22\textwidth}
+      \centering
+      \fbox{\parbox[c][2cm][c]{0.9\linewidth}{\centering
+      \scriptsize \placeholder{drugie logo}}}
+    \end{column}
+  \end{columns}
+  \vfill
+  \begin{center}
+    \textbf{Nazwa zespołu:} \placeholder{nazwa zespołu}\\[0.4em]
+    \textbf{Skład:} \placeholder{imiona i nazwiska}\\[0.4em]
+    \textbf{Temat projektu:} detekcja DoS Hulk w ruchu sieciowym
+  \end{center}
+\end{frame}
+
+% Slajd 2: cel
 \begin{frame}{Cel i problem}
   \begin{columns}[T]
     \begin{column}{0.62\textwidth}
@@ -36,20 +65,24 @@
   \end{columns}
 \end{frame}
 
-% Slajd 2: dane
+% Slajd 3: dane
 \begin{frame}{Dane i przygotowanie}
   \begin{itemize}
-    \item Zbiór: CIC-IDS2017; plik: \placeholder{nazwa pliku i źródło}.
+    \item Zbiór: CIC-IDS2017; plik: \texttt{data.csv};
+          źródło: \url{https://www.unb.ca/cic/datasets/ids-2017.html}.
     \item Analizowane klasy: ruch normalny (0) oraz DoS Hulk (1).
-    \item Przed czyszczeniem: normalny \placeholder{liczba}, DoS Hulk \placeholder{liczba}.
-    \item Po czyszczeniu: normalny \placeholder{liczba}, DoS Hulk \placeholder{liczba}.
+    \item Przed czyszczeniem: normalny 440\,031, DoS Hulk 231\,073.
+    \item Po czyszczeniu: normalny 439\,683, DoS Hulk 230\,124.
     \item Usunięto identyfikatory, czas i oryginalną etykietę; pozostawiono
-          \placeholder{liczba} numerycznych cech.
+          76 numerycznych cech.
     \item Inf i -Inf potraktowano jako braki, a wiersze z brakami usunięto.
   \end{itemize}
+  \IfFileExists{data/class_distribution.png}{
+    \includegraphics[width=0.48\linewidth]{data/class_distribution.png}
+  }{}
 \end{frame}
 
-% Slajd 3: metoda
+% Slajd 4: metoda
 \begin{frame}{Metoda i podział danych}
   \begin{itemize}
     \item Jeden klasyfikator \textbf{DecisionTreeClassifier}.
@@ -64,27 +97,29 @@
   obsługi cech o różnych skalach bez ręcznej normalizacji.
 \end{frame}
 
-% Slajd 4: wyniki
+% Slajd 5: wyniki
 \begin{frame}{Macierz pomyłek i metryki}
   \begin{columns}[T]
     \begin{column}{0.48\textwidth}
       \centering
-      \begin{tabular}{lrr}
-        \toprule
-        & \textbf{pred. 0} & \textbf{pred. 1}\\
-        \midrule
-        \textbf{rzecz. 0} & \placeholder{TN} & \placeholder{FP}\\
-        \textbf{rzecz. 1} & \placeholder{FN} & \placeholder{TP}\\
-        \bottomrule
-      \end{tabular}
+      \IfFileExists{results/confusion_matrix.png}{
+        \includegraphics[width=\linewidth]{results/confusion_matrix.png}
+      }{
+        \fbox{\parbox[c][3cm][c]{0.95\linewidth}{\centering
+        Wykres zostanie wygenerowany przez \texttt{evaluate.py}.}}
+      }
     \end{column}
     \begin{column}{0.48\textwidth}
+      \IfFileExists{results/metrics.png}{
+        \includegraphics[width=\linewidth]{results/metrics.png}
+      }{
       \begin{itemize}
         \item Accuracy: \placeholder{wartość}
         \item Precision (1): \placeholder{wartość}
         \item Recall (1): \placeholder{wartość}
         \item F1 (1): \placeholder{wartość}
       \end{itemize}
+      }
     \end{column}
   \end{columns}
   \vspace{0.5em}
@@ -92,7 +127,7 @@
   \texttt{results/evaluation.json}.
 \end{frame}
 
-% Slajd 5: wnioski
+% Slajd 6: wnioski
 \begin{frame}{Wnioski i ograniczenia}
   \begin{itemize}
     \item Model przeoczył \placeholder{X} ataków i zgłosił
@@ -105,6 +140,18 @@
           (DoS Hulk w CIC-IDS2017); potrzebne są dalsze testy na innych
           atakach i zbiorach.
   \end{itemize}
+\end{frame}
+
+% Slajd 7: zakończenie
+\begin{frame}[plain]
+  \begin{center}
+    \vfill
+    {\Huge\bfseries Dziękujemy za uwagę!}
+
+    \vspace{1.2cm}
+    \placeholder{pytania / kontakt}
+    \vfill
+  \end{center}
 \end{frame}
 
 \end{document}

@@ -1,0 +1,17 @@
+{
+  "source_file": "data.csv",
+  "dataset": "CIC-IDS2017",
+  "classes": {
+    "0": {
+      "name": "BENIGN",
+      "before_cleaning": 440031,
+      "after_cleaning": 439683
+    },
+    "1": {
+      "name": "DoS Hulk",
+      "before_cleaning": 231073,
+      "after_cleaning": 230124
+    }
+  },
+  "n_features": 76
+}
