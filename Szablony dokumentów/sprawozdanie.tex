@@ -1,0 +1,107 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+
+% Polskie nazwy Spisu treści i Literatury
+\addto\captionspolish{
+  \renewcommand{\contentsname}{Spis treści}
+  \renewcommand{\refname}{Literatura}
+}
+
+\begin{document}
+
+% ==================== STRONA 1: STRONA TYTUŁOWA ====================
+\begin{titlepage}
+    \centering
+    {[uczelnia]} \\[0.6em]
+    {[wydział]} \\[0.6em]
+    {[kierunek studiów i rok]} \\[0.6em]
+    {[semestr]} \\[0.6em]
+    {[nazwa przedmiotu]}
+
+    \vspace{4cm}
+
+    {\LARGE\bfseries TYTUŁ PROJEKTU}
+
+    \vfill
+
+    \begin{flushleft}
+        skład zespołu
+    \end{flushleft}
+
+    \vspace{2.5cm}
+
+    % \includegraphics[width=4cm]{logo_wydzialu.png}
+    {[logo Wydziału]}
+    \vspace{1cm}
+\end{titlepage}
+
+% ==================== STRONA 2: HARMONOGRAM PRAC ====================
+\newpage
+\begin{center}
+    {\Large\bfseries Harmonogram prac – osoby odpowiedzialne}
+\end{center}
+
+\vspace{0.8cm}
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.6}
+    \begin{tabularx}{\textwidth}{|c|X|X|>{\centering\arraybackslash}X|}
+        \hline
+        \textbf{lp} & \textbf{Zadanie} & \textbf{Termin realizacji} & \textbf{Osoba (-y) odpowiedzialna (-ne)} \\
+        \hline
+        & & & \\ \hline
+        & & & \\ \hline
+        & & & \\ \hline
+        & & & \\ \hline
+        & & & \\ \hline
+    \end{tabularx}
+\end{center}
+
+% ==================== STRONA 3: SPIS TREŚCI ====================
+\newpage
+\tableofcontents
+
+% ==================== STRONY 4–11: ROZDZIAŁY ====================
+\newpage
+\section{Sformułowanie problemu}
+
+\newpage
+\section{Rodzaj(-e) anomalii}
+
+\newpage
+\section{Opis wybranej metody detekcji anomalii}
+
+\newpage
+\section{Charakterystyka i źródło danych}
+
+\newpage
+\section{Pre-processing danych - ekstrakcja}
+
+\newpage
+\section{Implementacja metody detekcji – aplikacja (proszę nadać nazwę własną swojej aplikacji)}
+
+\newpage
+\section{Testy eksperymentalne i analiza wyników}
+
+\newpage
+\section{Podsumowanie i wnioski końcowe}
+
+% ==================== STRONA 12: LITERATURA ====================
+\newpage
+\section*{Literatura}
+\addcontentsline{toc}{section}{Literatura}
+
+% Przykładowa lista literatury (opcjonalnie):
+% \begin{thebibliography}{9}
+%     \bibitem{przyklad} Autor, \textit{Tytuł}, Wydawnictwo, Rok.
+% \end{thebibliography}
+
+\end{document}

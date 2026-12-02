@@ -1,0 +1,58 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern}
+
+% Domyślny motyw prezentacji Beamer
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+
+\begin{document}
+
+% ==================== SLAJD 1: WIZYTÓWKA ZESPOŁU ====================
+\begin{frame}[plain]
+    % Górny pasek: lewe logo | nagłówek | prawe logo
+    \begin{columns}[T]
+        \begin{column}{0.18\textwidth}
+            \centering
+            % \includegraphics[width=\linewidth]{logo_lewe.png}
+            \fbox{\parbox[c][1.3cm][c]{1.3cm}{\centering\scriptsize Logo 1}}
+        \end{column}
+        \begin{column}{0.64\textwidth}
+            \centering
+            Wydział Informatyki i Telekomunikacji PK \\
+            Informatyka, Cyberbezpieczeństwo \\[0.5em]
+            {\large\bfseries MSIwC – 2024/2025}
+        \end{column}
+        \begin{column}{0.18\textwidth}
+            \centering
+            % \includegraphics[width=\linewidth]{logo_pk.png}
+            \fbox{\parbox[c][1.3cm][c]{1.3cm}{\centering\scriptsize Logo PK}}
+        \end{column}
+    \end{columns}
+
+    \vspace{0.8cm}
+
+    % Logo zespołu
+    \begin{center}
+        LOGO
+        % \includegraphics[height=1.5cm]{logo_zespolu.png}
+    \end{center}
+
+    \vspace{0.8cm}
+
+    % Dane zespołu
+    \textbf{Nazwa zespołu:} \\[0.6em]
+    \textbf{Temat:} \\[0.6em]
+    \textbf{Kierownik zespołu:} \\[0.6em]
+    \textbf{Członkowie zespołu:}
+\end{frame}
+
+% Kolejne slajdy możesz dodawać poniżej w następujący sposób:
+% \begin{frame}{Tytuł slajdu}
+%     Treść slajdu...
+% \end{frame}
+
+\end{document}
