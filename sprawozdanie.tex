@@ -26,11 +26,15 @@
 
 \begin{titlepage}
     \centering
-    \fbox{\parbox[c][2cm][c]{5cm}{\centering \placeholder{logo uczelni}}}\\[1em]
-    \placeholder{uczelnia}\\[0.6em]
-    \placeholder{wydział}\\[0.6em]
-    \placeholder{kierunek studiów i rok}\\[0.6em]
-    \placeholder{semestr}\\[0.6em]
+    \begin{tabular}{cc}
+      \includegraphics[height=2.3cm]{Pliki pomocnicze do projektów/pk_logo.png}
+      &
+      \includegraphics[height=2.3cm]{Pliki pomocnicze do projektów/wiim_logo.png}
+    \end{tabular}\\[1em]
+    Politechnika Krakowska\\[0.6em]
+    Wydział Informatyki i Matematyki\\[0.6em]
+    Informatyka - Cyberbezpieczeństwo\\[0.6em]
+    II Stopień\\[0.6em]
     MSIwC
 
     \vspace{4cm}
@@ -39,8 +43,8 @@
 
     \vfill
     \begin{flushleft}
-        \textbf{Nazwa zespołu:} \placeholder{nazwa zespołu}\\
-        \textbf{Członkowie:} \placeholder{imiona i nazwiska}
+        \textbf{Nazwa zespołu:} Snopowiązałka Do Czesania Jeży\\
+        \textbf{Członkowie:} Konrad Pacławski, Paweł Piechnik, Bartosz Sajecki
     \end{flushleft}
 \end{titlepage}
 
@@ -51,11 +55,11 @@
 \hline
 \textbf{lp.} & \textbf{Zadanie} & \textbf{Termin} & \textbf{Osoba odpowiedzialna}\\
 \hline
-1 & Przygotowanie i czyszczenie danych & \placeholder{data} & \placeholder{osoba 1}\\
+1 & Przygotowanie i czyszczenie danych & 27.11.2026 & Konrad Pacławski\\
 \hline
-2 & Trenowanie drzewa i predykcje & \placeholder{data} & \placeholder{osoba 2}\\
+2 & Trenowanie drzewa i predykcje & 30.11.2026 & Paweł Piechnik\\
 \hline
-3 & Ocena, raport i prezentacja & \placeholder{data} & \placeholder{osoba 3}\\
+3 & Ocena, raport i prezentacja & 2.12.2026 & Bartosz Sajecki\\
 \hline
 \end{tabularx}
 \end{center}
@@ -87,11 +91,10 @@ zawierają końcową predykcję klasy.
 Użyto parametrów \texttt{DecisionTreeClassifier(max\_depth=5,
 random\_state=42)}. Dane podzielono funkcją \texttt{train\_test\_split} z
 \texttt{test\_size=0.2}, \texttt{stratify=y} i \texttt{random\_state=42}.
-Parametry oraz liczebności należy potwierdzić po otrzymaniu wyników od osoby 2:
 \begin{itemize}
-  \item zbiór treningowy: \placeholder{liczba przykładów},
-  \item zbiór testowy: \placeholder{liczba przykładów},
-  \item liczba cech: \placeholder{liczba cech}.
+  \item zbiór treningowy: 535845 przykładów,
+  \item zbiór testowy: 133962 przykłady,
+  \item liczba cech: 76.
 \end{itemize}
 
 \section{Charakterystyka i źródło danych}
@@ -117,6 +120,7 @@ DoS Hulk (1) & 231073 & 230124\\
   \includegraphics[width=0.72\textwidth]{data/class_distribution.png}
 }{}
 \end{center}
+\captionof{figure}{Liczebność klas przed i po czyszczeniu danych.}
 
 \section{Pre-processing danych -- ekstrakcja}
 Pozostawiono wyłącznie rekordy ruchu normalnego i DoS Hulk, a etykietę
@@ -165,20 +169,36 @@ oznaczające klasę przewidzianą. Klasa pozytywna to DoS Hulk (1).
   Wykres metryk zostanie wygenerowany po otrzymaniu predykcji.}}
 }
 \end{center}
+\captionof{figure}{Metryki klasyfikacji wygenerowane przez matplotlib.}
 
-Suma czterech pól macierzy musi wynosić \metric{liczba przykładów testowych}.
-Po otrzymaniu pliku predykcji należy wpisać zdanie: \textbf{Model przeoczył
-\metric{X} ataków i zgłosił \metric{Y} fałszywych alarmów.} Ocenę wykonano
-na jednym zbiorze i dla jednego rodzaju ataku, dlatego wyników nie należy
-uogólniać na inne zbiory ani ataki.
+\begin{center}
+\IfFileExists{results/feature_importance.png}{
+  \includegraphics[width=0.82\textwidth]{feature_importance.png}
+}{
+  \fbox{\parbox[c][3cm][c]{0.82\textwidth}{\centering
+  Wykres ważności cech zostanie wygenerowany przez \texttt{train.py}.}}
+}
+\end{center}
+\captionof{figure}{Dziesięć cech o największej ważności w wytrenowanym drzewie.}
+
+Wykres ważności cech pokazuje udział poszczególnych zmiennych w podziałach
+drzewa. Największy udział mają \texttt{Bwd Packet Length Std},
+\texttt{Packet Length Mean} oraz \texttt{Init\_Win\_bytes\_forward}.
+
+Suma czterech pól macierzy wynosi 133962, czyli dokładnie tyle, ile liczy
+zbiór testowy. Otrzymane metryki wynoszą: accuracy $=0{,}9933$,
+precision dla klasy 1 $=0{,}9834$, recall dla klasy 1 $=0{,}9974$ oraz
+F1 dla klasy 1 $=0{,}9903$. \textbf{Model przeoczył 121 ataków i zgłosił
+777 fałszywych alarmów.} Ocenę wykonano na jednym zbiorze i dla jednego
+rodzaju ataku, dlatego wyników nie należy uogólniać na inne zbiory ani ataki.
 
 \section{Podsumowanie i wnioski końcowe}
 Projekt pokazuje podstawowy wariant klasyfikacji ruchu sieciowego. Drzewo
-decyzyjne jest łatwe do wyjaśnienia i stanowi rozsądny punkt odniesienia,
-jednak pojedynczy model oraz jeden zbiór danych nie wystarczają do pełnej
-oceny przydatności produkcyjnej. Po uzupełnieniu wyników należy wskazać,
-czy model osiągnął cel, osobno omówić przeoczone ataki i fałszywe alarmy oraz
-opisać ograniczenie eksperymentu do DoS Hulk w CIC-IDS2017.
+decyzyjne jest łatwe do wyjaśnienia i osiągnęło bardzo wysoką skuteczność:
+recall 0,9974 oznacza, że przeoczyło niewielką część ataków, natomiast
+precision 0,9834 wskazuje na 777 fałszywych alarmów. Pojedynczy model oraz
+jeden zbiór danych nie wystarczają jednak do pełnej oceny przydatności
+produkcyjnej. Eksperyment ograniczono do DoS Hulk w CIC-IDS2017.
 
 \section*{Literatura}
 \addcontentsline{toc}{section}{Literatura}

@@ -1,0 +1,33 @@
+{
+  "n_test": 133962,
+  "accuracy": 0.9932966065003509,
+  "precision_class_1": 0.983355112358347,
+  "recall_class_1": 0.9973709940249864,
+  "f1_class_1": 0.9903134640692081,
+  "confusion_matrix": {
+    "labels": [
+      "normalny (0)",
+      "DoS Hulk (1)"
+    ],
+    "rows": [
+      "rzeczywista: normalny (0)",
+      "rzeczywista: DoS Hulk (1)"
+    ],
+    "columns": [
+      "predykcja: normalny (0)",
+      "predykcja: DoS Hulk (1)"
+    ],
+    "values": [
+      [
+        87160,
+        777
+      ],
+      [
+        121,
+        45904
+      ]
+    ]
+  },
+  "missed_attacks_fn": 121,
+  "false_alarms_fp": 777
+}

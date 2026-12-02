@@ -12,9 +12,9 @@
 \newcommand{\placeholder}[1]{\textcolor{red}{\textbf{[UZUPEŁNIĆ: #1]}}}
 
 \title{Wykrywanie ruchu DoS Hulk}
-\author{\placeholder{nazwa zespołu i członkowie}}
-\institute{\placeholder{uczelnia / wydział}}
-\date{\placeholder{data}}
+\author{Snopowiazałka Do Czesania Jeży Konrad Pacławski, Paweł Piechnik, Bartosz Sajecki}
+\institute{Politechnika Krakowska Wydział Informatyki i Matematyki}
+\date{2.12.2026}
 
 \begin{document}
 
@@ -22,26 +22,24 @@
   \begin{columns}[T]
     \begin{column}{0.22\textwidth}
       \centering
-      \fbox{\parbox[c][2cm][c]{0.9\linewidth}{\centering
-      \scriptsize \placeholder{logo uczelni}}}
+      \includegraphics[width=0.9\linewidth]{Pliki pomocnicze do projektów/pk_logo.png}
     \end{column}
     \begin{column}{0.56\textwidth}
       \centering
-      \textbf{\placeholder{uczelnia}}\\
-      \placeholder{wydział / kierunek}\\[0.8em]
+      \textbf{Politechnika Krakowska}\\
+      Wydział Informatyki i Matematyki\\[0.8em]
       {\Large\bfseries Wykrywanie ruchu DoS Hulk}\\
       z wykorzystaniem drzewa decyzyjnego
     \end{column}
     \begin{column}{0.22\textwidth}
       \centering
-      \fbox{\parbox[c][2cm][c]{0.9\linewidth}{\centering
-      \scriptsize \placeholder{drugie logo}}}
+      \includegraphics[width=0.9\linewidth]{Pliki pomocnicze do projektów/wiim_logo.png}
     \end{column}
   \end{columns}
   \vfill
   \begin{center}
-    \textbf{Nazwa zespołu:} \placeholder{nazwa zespołu}\\[0.4em]
-    \textbf{Skład:} \placeholder{imiona i nazwiska}\\[0.4em]
+    \textbf{Nazwa zespołu:} Snopowiązałka Do Czesania Jeży\\[0.4em]
+    \textbf{Skład:} Konrad Pacławski, Paweł Piechnik, Bartosz Sajecki\\[0.4em]
     \textbf{Temat projektu:} detekcja DoS Hulk w ruchu sieciowym
   \end{center}
 \end{frame}
@@ -59,8 +57,9 @@
     \end{column}
     \begin{column}{0.33\textwidth}
       \centering
-      \fbox{\parbox[c][2.2cm][c]{0.9\linewidth}{\centering
-      Ruch sieciowy\\$\longrightarrow$\\Klasa 0 lub 1}}
+      \IfFileExists{results/classification_pipeline.png}{
+        \includegraphics[height=0.8\textheight,keepaspectratio]{results/classification_pipeline.png}
+      }{}
     \end{column}
   \end{columns}
 \end{frame}
@@ -84,17 +83,26 @@
 
 % Slajd 4: metoda
 \begin{frame}{Metoda i podział danych}
-  \begin{itemize}
-    \item Jeden klasyfikator \textbf{DecisionTreeClassifier}.
-    \item \texttt{max\_depth=5}, \texttt{random\_state=42}.
-    \item Podział: \texttt{test\_size=0.2}, stratyfikacja etykiet,
-          \texttt{random\_state=42}.
-    \item Zbiór treningowy: \placeholder{liczba}; testowy:
-          \placeholder{liczba}.
-  \end{itemize}
-  \vspace{0.5em}
-  Drzewo wybrano ze względu na prostotę, interpretowalność i możliwość
-  obsługi cech o różnych skalach bez ręcznej normalizacji.
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}
+        \item Jeden klasyfikator \textbf{DecisionTreeClassifier}.
+        \item \texttt{max\_depth=5}, \texttt{random\_state=42}.
+        \item Podział: \texttt{test\_size=0.2}, stratyfikacja etykiet,
+              \texttt{random\_state=42}.
+        \item Zbiór treningowy: 535\,845; testowy: 133\,962.
+      \end{itemize}
+      \vspace{0.3em}
+      \small Drzewo wybrano ze względu na prostotę, interpretowalność
+      i obsługę cech o różnych skalach bez ręcznej normalizacji.
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \IfFileExists{results/feature_importance.png}{
+        \includegraphics[width=\linewidth]{results/feature_importance.png}
+      }{}
+    \end{column}
+  \end{columns}
 \end{frame}
 
 % Slajd 5: wyniki
@@ -114,26 +122,25 @@
         \includegraphics[width=\linewidth]{results/metrics.png}
       }{
       \begin{itemize}
-        \item Accuracy: \placeholder{wartość}
-        \item Precision (1): \placeholder{wartość}
-        \item Recall (1): \placeholder{wartość}
-        \item F1 (1): \placeholder{wartość}
+        \item Accuracy: 0,9933
+        \item Precision (1): 0,9834
+        \item Recall (1): 0,9974
+        \item F1 (1): 0,9903
       \end{itemize}
       }
     \end{column}
   \end{columns}
   \vspace{0.5em}
-  \small Klasa 1 oznacza DoS Hulk. Liczby zostaną uzupełnione z
-  \texttt{results/evaluation.json}.
+  \small Klasa 1 oznacza DoS Hulk. Accuracy: 0,9933; precision (1):
+  0,9834; recall (1): 0,9974; F1 (1): 0,9903.
 \end{frame}
 
 % Slajd 6: wnioski
 \begin{frame}{Wnioski i ograniczenia}
   \begin{itemize}
-    \item Model przeoczył \placeholder{X} ataków i zgłosił
-          \placeholder{Y} fałszywych alarmów.
-    \item Najważniejsza obserwacja dotycząca jakości modelu:
-          \placeholder{wniosek na podstawie recall i precision}.
+    \item Model przeoczył 121 ataków i zgłosił 777 fałszywych alarmów.
+    \item Wysoki recall (0,9974) oznacza bardzo dobrą wykrywalność ataków;
+          precision (0,9834) wskazuje na niewielką liczbę alarmów fałszywych.
     \item Drzewo jest dobrym, przejrzystym punktem odniesienia, ale jego
           wynik nie oznacza gotowości produkcyjnej.
     \item Sprawdzono jeden rodzaj ataku na jednym zbiorze danych
@@ -147,10 +154,6 @@
   \begin{center}
     \vfill
     {\Huge\bfseries Dziękujemy za uwagę!}
-
-    \vspace{1.2cm}
-    \placeholder{pytania / kontakt}
-    \vfill
   \end{center}
 \end{frame}
 

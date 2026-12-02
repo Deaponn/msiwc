@@ -1,6 +1,7 @@
 import time
 from pathlib import Path
 
+import matplotlib.pyplot as plt
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeClassifier
@@ -8,6 +9,7 @@ from sklearn.tree import DecisionTreeClassifier
 ROOT = Path(__file__).resolve().parent
 DATA_PATH = ROOT / "data" / "ready.csv"
 PREDICTIONS_PATH = ROOT / "results" / "predictions.csv"
+FEATURE_IMPORTANCE_PATH = ROOT / "results" / "feature_importance.png"
 
 # Wczytanie danych: label = odpowiedź (0 = ruch normalny, 1 = DoS Hulk),
 # wszystkie pozostałe kolumny to cechy (bez nazw wpisanych na sztywno).
@@ -50,5 +52,17 @@ print("Parametry drzewa:", model.get_params())
 
 # Dodatek: które cechy najbardziej decydują o wykryciu ataku (na slajd / do raportu).
 importances = pd.Series(model.feature_importances_, index=X.columns)
+top_importances = importances.sort_values(ascending=False).head(10)
 print("\nNajważniejsze cechy:")
-print(importances.sort_values(ascending=False).head(5).round(4).to_string())
+print(top_importances.head(5).round(4).to_string())
+
+fig, ax = plt.subplots(figsize=(7.2, 4.8))
+top_importances.sort_values().plot.barh(ax=ax, color="#4472c4")
+ax.set_xlabel("Ważność cechy (feature importance)")
+ax.set_ylabel("Cecha")
+ax.set_title("10 najważniejszych cech drzewa decyzyjnego")
+ax.grid(axis="x", alpha=0.25)
+fig.tight_layout()
+FEATURE_IMPORTANCE_PATH.parent.mkdir(parents=True, exist_ok=True)
+fig.savefig(FEATURE_IMPORTANCE_PATH, dpi=180, bbox_inches="tight")
+plt.close(fig)
