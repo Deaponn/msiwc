@@ -1,0 +1,110 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{booktabs}
+\usepackage{xcolor}
+
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\newcommand{\placeholder}[1]{\textcolor{red}{\textbf{[UZUPEŁNIĆ: #1]}}}
+
+\title{Wykrywanie ruchu DoS Hulk}
+\author{\placeholder{nazwa zespołu i członkowie}}
+\institute{\placeholder{uczelnia / wydział}}
+\date{\placeholder{data}}
+
+\begin{document}
+
+% Slajd 1: cel
+\begin{frame}{Cel i problem}
+  \begin{columns}[T]
+    \begin{column}{0.62\textwidth}
+      \textbf{Cel:} rozróżnienie ruchu normalnego (0) i ataku DoS Hulk (1)
+      na podstawie numerycznych cech przepływu sieciowego.
+      \vspace{0.5em}
+
+      DoS może ograniczać dostępność usługi przez zużywanie zasobów serwera.
+      Automatyczna klasyfikacja wspiera szybką reakcję administratora.
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \centering
+      \fbox{\parbox[c][2.2cm][c]{0.9\linewidth}{\centering
+      Ruch sieciowy\\$\longrightarrow$\\Klasa 0 lub 1}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Slajd 2: dane
+\begin{frame}{Dane i przygotowanie}
+  \begin{itemize}
+    \item Zbiór: CIC-IDS2017; plik: \placeholder{nazwa pliku i źródło}.
+    \item Analizowane klasy: ruch normalny (0) oraz DoS Hulk (1).
+    \item Przed czyszczeniem: normalny \placeholder{liczba}, DoS Hulk \placeholder{liczba}.
+    \item Po czyszczeniu: normalny \placeholder{liczba}, DoS Hulk \placeholder{liczba}.
+    \item Usunięto identyfikatory, czas i oryginalną etykietę; pozostawiono
+          \placeholder{liczba} numerycznych cech.
+    \item Inf i -Inf potraktowano jako braki, a wiersze z brakami usunięto.
+  \end{itemize}
+\end{frame}
+
+% Slajd 3: metoda
+\begin{frame}{Metoda i podział danych}
+  \begin{itemize}
+    \item Jeden klasyfikator \textbf{DecisionTreeClassifier}.
+    \item \texttt{max\_depth=5}, \texttt{random\_state=42}.
+    \item Podział: \texttt{test\_size=0.2}, stratyfikacja etykiet,
+          \texttt{random\_state=42}.
+    \item Zbiór treningowy: \placeholder{liczba}; testowy:
+          \placeholder{liczba}.
+  \end{itemize}
+  \vspace{0.5em}
+  Drzewo wybrano ze względu na prostotę, interpretowalność i możliwość
+  obsługi cech o różnych skalach bez ręcznej normalizacji.
+\end{frame}
+
+% Slajd 4: wyniki
+\begin{frame}{Macierz pomyłek i metryki}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \begin{tabular}{lrr}
+        \toprule
+        & \textbf{pred. 0} & \textbf{pred. 1}\\
+        \midrule
+        \textbf{rzecz. 0} & \placeholder{TN} & \placeholder{FP}\\
+        \textbf{rzecz. 1} & \placeholder{FN} & \placeholder{TP}\\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}
+        \item Accuracy: \placeholder{wartość}
+        \item Precision (1): \placeholder{wartość}
+        \item Recall (1): \placeholder{wartość}
+        \item F1 (1): \placeholder{wartość}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.5em}
+  \small Klasa 1 oznacza DoS Hulk. Liczby zostaną uzupełnione z
+  \texttt{results/evaluation.json}.
+\end{frame}
+
+% Slajd 5: wnioski
+\begin{frame}{Wnioski i ograniczenia}
+  \begin{itemize}
+    \item Model przeoczył \placeholder{X} ataków i zgłosił
+          \placeholder{Y} fałszywych alarmów.
+    \item Najważniejsza obserwacja dotycząca jakości modelu:
+          \placeholder{wniosek na podstawie recall i precision}.
+    \item Drzewo jest dobrym, przejrzystym punktem odniesienia, ale jego
+          wynik nie oznacza gotowości produkcyjnej.
+    \item Sprawdzono jeden rodzaj ataku na jednym zbiorze danych
+          (DoS Hulk w CIC-IDS2017); potrzebne są dalsze testy na innych
+          atakach i zbiorach.
+  \end{itemize}
+\end{frame}
+
+\end{document}

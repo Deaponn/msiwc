@@ -1,0 +1,189 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\placeholder}[1]{\textcolor{red}{\textbf{[UZUPEŁNIĆ: #1]}}}
+\newcommand{\metric}[1]{\placeholder{#1}}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single}
+
+\addto\captionspolish{
+  \renewcommand{\contentsname}{Spis treści}
+  \renewcommand{\refname}{Literatura}
+}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \placeholder{uczelnia}\\[0.6em]
+    \placeholder{wydział}\\[0.6em]
+    \placeholder{kierunek studiów i rok}\\[0.6em]
+    \placeholder{semestr}\\[0.6em]
+    MSIwC
+
+    \vspace{4cm}
+    {\LARGE\bfseries Wykrywanie ruchu DoS Hulk\\
+    z wykorzystaniem drzewa decyzyjnego}
+
+    \vfill
+    \begin{flushleft}
+        \textbf{Nazwa zespołu:} \placeholder{nazwa zespołu}\\
+        \textbf{Członkowie:} \placeholder{imiona i nazwiska}
+    \end{flushleft}
+\end{titlepage}
+
+\newpage
+\section*{Harmonogram prac}
+\begin{center}
+\begin{tabularx}{\textwidth}{|c|X|X|X|}
+\hline
+\textbf{lp.} & \textbf{Zadanie} & \textbf{Termin} & \textbf{Osoba odpowiedzialna}\\
+\hline
+1 & Przygotowanie i czyszczenie danych & \placeholder{data} & \placeholder{osoba 1}\\
+\hline
+2 & Trenowanie drzewa i predykcje & \placeholder{data} & \placeholder{osoba 2}\\
+\hline
+3 & Ocena, raport i prezentacja & \placeholder{data} & \placeholder{osoba 3}\\
+\hline
+\end{tabularx}
+\end{center}
+
+\newpage
+\tableofcontents
+
+\newpage
+\section{Sformułowanie problemu}
+Celem projektu jest automatyczne rozróżnianie dwóch klas przepływów sieciowych:
+ruchu normalnego (etykieta $0$) oraz ataku DoS Hulk (etykieta $1$). Detekcja
+anomalii jest istotna, ponieważ atak DoS może zużywać zasoby usług i ograniczać
+ich dostępność dla uprawnionych użytkowników. Zastosowano uczenie nadzorowane:
+model otrzymuje opis przepływu oraz etykietę, a następnie klasyfikuje nowe
+przepływy.
+
+\section{Rodzaj anomalii}
+DoS Hulk jest atakiem typu Denial of Service polegającym na generowaniu dużej
+liczby żądań HTTP kierowanych do usługi. Celem jest wyczerpanie zasobów serwera,
+łącza lub mechanizmów obsługi połączeń. W projekcie analizowany jest jeden
+rodzaj ataku, a nie pełny przekrój zagrożeń występujących w sieciach.
+
+\section{Opis wybranej metody detekcji anomalii}
+Wybrano pojedyncze drzewo decyzyjne, ponieważ jest proste do uruchomienia,
+działa dla cech o różnych skalach i daje się łatwo interpretować. W kolejnych
+węzłach drzewo wybiera podział cechy, który najlepiej rozdziela klasy. Liście
+zawierają końcową predykcję klasy.
+
+Użyto parametrów \texttt{DecisionTreeClassifier(max\_depth=5,
+random\_state=42)}. Dane podzielono funkcją \texttt{train\_test\_split} z
+\texttt{test\_size=0.2}, \texttt{stratify=y} i \texttt{random\_state=42}.
+Parametry oraz liczebności należy potwierdzić po otrzymaniu wyników od osoby 2:
+\begin{itemize}
+  \item zbiór treningowy: \placeholder{liczba przykładów},
+  \item zbiór testowy: \placeholder{liczba przykładów},
+  \item liczba cech: \placeholder{liczba cech}.
+\end{itemize}
+
+\section{Charakterystyka i źródło danych}
+Źródłem danych jest oznaczony zbiór CIC-IDS2017, zawierający przepływy
+normalne i przepływy zarejestrowane podczas ataku DoS Hulk. Wykorzystany plik
+źródłowy: \placeholder{dokładna nazwa pobranego pliku i adres źródła}.
+Przed rozpoczęciem filtrowania wypisano liczebności etykiet, aby sprawdzić
+obecność obu wymaganych klas.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Klasa & Przed czyszczeniem & Po czyszczeniu\\
+\midrule
+Ruch normalny (0) & \placeholder{liczba} & \placeholder{liczba}\\
+DoS Hulk (1) & \placeholder{liczba} & \placeholder{liczba}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Pre-processing danych -- ekstrakcja}
+Pozostawiono wyłącznie rekordy ruchu normalnego i DoS Hulk, a etykietę
+oryginalną przekształcono do wartości $0$ i $1$. Usunięto identyfikatory,
+znaczniki czasu oraz pierwotną kolumnę etykiety. Pozostałe kolumny opisują
+numeryczne pomiary przepływu.
+
+Wartości $+\mathrm{Inf}$ i $-\mathrm{Inf}$ potraktowano jako braki danych,
+a następnie usunięto wiersze zawierające braki. Nie zastosowano dodatkowej
+imputacji ani normalizacji. Po przygotowaniu plik zapisano jako
+\texttt{data/ready.csv}; liczba cech wynosi \placeholder{liczba cech}.
+
+\section{Implementacja metody detekcji -- aplikacja}
+Skrypt \texttt{train.py} dynamicznie wybiera wszystkie kolumny poza
+\texttt{label} jako cechy, dzieli dane z zachowaniem proporcji klas, trenuje
+jedno drzewo i zapisuje \texttt{results/predictions.csv}. Skrypt
+\texttt{evaluate.py} odczytuje dwie kolumny predykcji i oblicza metryki.
+Najważniejszy fragment oceny jest równoważny:
+\begin{lstlisting}[language=Python]
+cm = confusion_matrix(y_true, y_pred, labels=[0, 1])
+accuracy = accuracy_score(y_true, y_pred)
+precision = precision_score(y_true, y_pred, pos_label=1)
+recall = recall_score(y_true, y_pred, pos_label=1)
+f1 = f1_score(y_true, y_pred, pos_label=1)
+\end{lstlisting}
+
+\section{Testy eksperymentalne i analiza wyników}
+Macierz pomyłek ma wiersze oznaczające klasę rzeczywistą i kolumny
+oznaczające klasę przewidzianą. Klasa pozytywna to DoS Hulk (1).
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+ & Predykcja: normalny (0) & Predykcja: DoS Hulk (1)\\
+\midrule
+Rzeczywista: normalny (0) & \metric{TN} & \metric{FP}\\
+Rzeczywista: DoS Hulk (1) & \metric{FN} & \metric{TP}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Metryka & Wartość\\
+\midrule
+Accuracy & \metric{accuracy}\\
+Precision dla klasy 1 & \metric{precision}\\
+Recall dla klasy 1 & \metric{recall}\\
+F1 dla klasy 1 & \metric{F1}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Suma czterech pól macierzy musi wynosić \metric{liczba przykładów testowych}.
+Po otrzymaniu pliku predykcji należy wpisać zdanie: \textbf{Model przeoczył
+\metric{X} ataków i zgłosił \metric{Y} fałszywych alarmów.} Ocenę wykonano
+na jednym zbiorze i dla jednego rodzaju ataku, dlatego wyników nie należy
+uogólniać na inne zbiory ani ataki.
+
+\section{Podsumowanie i wnioski końcowe}
+Projekt pokazuje podstawowy wariant klasyfikacji ruchu sieciowego. Drzewo
+decyzyjne jest łatwe do wyjaśnienia i stanowi rozsądny punkt odniesienia,
+jednak pojedynczy model oraz jeden zbiór danych nie wystarczają do pełnej
+oceny przydatności produkcyjnej. Po uzupełnieniu wyników należy wskazać,
+czy model osiągnął cel, osobno omówić przeoczone ataki i fałszywe alarmy oraz
+opisać ograniczenie eksperymentu do DoS Hulk w CIC-IDS2017.
+
+\section*{Literatura}
+\addcontentsline{toc}{section}{Literatura}
+\begin{enumerate}
+  \item Sharafaldin, I., Lashkari, A. H., Ghorbani, A. A.,
+  ``Toward Generating a New Intrusion Detection Dataset and Intrusion
+  Traffic Characterization'', ICISSP, 2018.
+  \item Dokumentacja scikit-learn: \url{https://scikit-learn.org/}.
+  \item CIC-IDS2017: \url{https://www.unb.ca/cic/datasets/ids-2017.html}.
+\end{enumerate}
+
+\end{document}
